@@ -2,9 +2,11 @@
   'use strict';
 
   const API_URL = window.PORTFOLIO_API_URL || '';
-  const FALLBACK_URL = '/assets/data/portfolio-data.json';
-  const CV_FALLBACK_URL = '/assets/data/cv-content.json';
-  const PROJECT_SHOWCASE_URL = '/assets/data/project-showcase.json';
+  // Each deploy gets a new version, so cached snapshots are reused only until the next deploy.
+  const DATA_VERSION = window.PORTFOLIO_DATA_VERSION ? `?v=${encodeURIComponent(window.PORTFOLIO_DATA_VERSION)}` : '';
+  const FALLBACK_URL = `/assets/data/portfolio-data.json${DATA_VERSION}`;
+  const CV_FALLBACK_URL = `/assets/data/cv-content.json${DATA_VERSION}`;
+  const PROJECT_SHOWCASE_URL = `/assets/data/project-showcase.json${DATA_VERSION}`;
   const cache = new Map();
   const remoteLoads = new Map();
   const remoteStates = new Map();
@@ -12,7 +14,7 @@
   const syncStatusByRoot = new WeakMap();
   const REMOTE_TIMEOUT_MS = 30000;
   const REMOTE_ATTEMPTS = 2;
-  const SESSION_CACHE_PREFIX = 'portfolio-sheet-v7:';
+  const SESSION_CACHE_PREFIX = `portfolio-sheet-v7:${window.PORTFOLIO_DATA_VERSION || ''}:`;
   const PREFETCH_SHEETS = window.PORTFOLIO_PREFETCH_SHEETS || [
     'CV_Content', 'Professional_Credentials', 'Publications',
     'Projects', 'Project_Content', 'Learning_Videos', 'DB_People'
