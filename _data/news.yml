@@ -1,0 +1,25 @@
+# Home page News. Newest first. Items after `show` are folded under "Older news".
+# Keep one line per item: date, then what happened, with links.
+show: 6
+items:
+  - date: Dec 2026
+    en: '🎉 1 paper accepted to **AAAI 2027** (AI for Social Impact): [AMR-OOD](https://imsilab.github.io/amr-ood/), a temporal-novelty benchmark for antimicrobial resistance prediction, led by Seongbin Park. [[Code](https://github.com/imsilab/amr-ood)]'
+    ko: '🎉 **AAAI 2027** (AI for Social Impact) 논문 1편 채택: 박성빈 연구원이 주도한 항생제 내성 예측 벤치마크 [AMR-OOD](https://imsilab.github.io/amr-ood/). [[Code](https://github.com/imsilab/amr-ood)]'
+  - date: Dec 2026
+    en: 'Joined **Seoul National University Hospital (SNUH)** as a Researcher in Prof. Hyun-Woo Shin''s OUaR Lab, working on AI for obstructive sleep apnea.'
+    ko: '**서울대학교병원(SNUH)** 신현우 교수 연구실(OUaR Lab)에 연구원으로 합류하여 폐쇄성 수면무호흡 AI 연구를 시작했습니다.'
+  - date: Sep 2026
+    en: '🎉 2 papers accepted to **NeurIPS 2026**: [CoFailMed](https://imsilab.github.io/CoFailMed/) (correlated failures across frozen encoders) and [ReuScope](https://imsilab.github.io/ReuScope/) (data reuse in Capsule Vision 2024), led by Eunseob Choi.'
+    ko: '🎉 **NeurIPS 2026** 논문 2편 채택: 최은섭 연구원이 주도한 [CoFailMed](https://imsilab.github.io/CoFailMed/)(고정 인코더 간 상관 실패 감사)와 [ReuScope](https://imsilab.github.io/ReuScope/)(Capsule Vision 2024 데이터 재사용 감사).'
+  - date: Aug 2026
+    en: 'Korean patent registered: *Method for Refining Hyperspectral Images Using Deep Learning* (No. 10-3010471).'
+    ko: '국내 특허 등록: *딥러닝을 이용한 초분광 영상 정제 방법* (등록번호 10-3010471).'
+  - date: Apr 2026
+    en: 'Presented [3D-LLDM](https://arxiv.org/abs/2603.23845) as an oral talk at **IEEE ISBI 2026** (first author). [[Code](https://github.com/khkim1729/3D-LLDM)]'
+    ko: '**IEEE ISBI 2026**에서 제1저자 논문 [3D-LLDM](https://arxiv.org/abs/2603.23845) 구두 발표. [[Code](https://github.com/khkim1729/3D-LLDM)]'
+  - date: Mar 2026
+    en: 'Presented posters on GPU-accelerated dental segmentation (RAPIDS) and counterfeit-image analysis (GRAVEX) at **NVIDIA GTC 2026**.'
+    ko: '**NVIDIA GTC 2026**에서 GPU 가속 치아 분할(RAPIDS)·위조 이미지 분석(GRAVEX) 포스터 발표.'
+  - date: Jan 2026
+    en: 'NeoNet presented as an oral talk at the **AAAI 2026** Workshop on Health Intelligence (W3PHIAI).'
+    ko: 'NeoNet, **AAAI 2026** Workshop on Health Intelligence (W3PHIAI) 구두 발표.'

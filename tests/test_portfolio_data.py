@@ -35,9 +35,9 @@ class PortfolioDataTests(unittest.TestCase):
 
     def test_offline_snapshot_contains_current_publications_and_learning_videos(self):
         payload = json.loads((ROOT / "assets/data/portfolio-data.json").read_text(encoding="utf-8"))
-        self.assertEqual(50, len(payload["sheets"]["Publications"]))
+        self.assertEqual(52, len(payload["sheets"]["Publications"]))
         self.assertEqual(20, len(payload["sheets"]["Learning_Videos"]))
-        self.assertEqual(61, len(json.loads(
+        self.assertEqual(67, len(json.loads(
             (ROOT / "assets/data/cv-content.json").read_text(encoding="utf-8")
         )))
 
@@ -52,7 +52,7 @@ class PortfolioDataTests(unittest.TestCase):
         self.assertEqual("Research at a Glance", metrics[0]["section_title_en"])
         self.assertEqual("연구 성과 한눈에 보기", metrics[0]["section_title_ko"])
         self.assertEqual([
-            ("NeurIPS 2026", "2"), ("MICCAI Workshops", "2"),
+            ("AAAI 2027", "1"), ("NeurIPS 2026", "2"), ("MICCAI Workshops", "2"),
             ("AAAI Workshop", "1"), ("ISBI Oral", "3"),
             ("IEEE MedAI", "1"), ("AICAS Oral", "3"),
             ("APCCAS", "4"), ("NVIDIA GTC Posters", "3"),
@@ -224,7 +224,7 @@ class PortfolioDataTests(unittest.TestCase):
         by_id = {row["content_id"]: row for row in rows}
         research = [row for row in rows if row.get("section_id") == "research"]
 
-        self.assertEqual(["CV_RES_001", "CV_RES_004", "CV_RES_002", "CV_RES_003"],
+        self.assertEqual(["CV_RES_000", "CV_RES_001", "CV_RES_004", "CV_RES_002", "CV_RES_003"],
                          [row["content_id"] for row in research])
         medical = by_id["CV_RES_001"]
         self.assertIn("Advisors: Prof. Nam-joon Kim; Prof. Hyuk-Jae Lee; Woo Kyoung Jeong, Radiologist (SMC)",

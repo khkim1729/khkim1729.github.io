@@ -1,0 +1,20 @@
+{%- assign news = site.data.news -%}
+{%- assign shown = news.show | default: 6 -%}
+<section class="home-news" aria-labelledby="home-news-title">
+  <h2 id="home-news-title"><span class="lang-en">🔥 News</span><span class="lang-kr" style="display:none">🔥 소식</span></h2>
+  <ul class="home-news-list">
+    {%- for item in news.items limit: shown %}
+    <li><strong class="home-news-date">{{ item.date }}</strong> : <span class="lang-en">{{ item.en | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span><span class="lang-kr" style="display:none">{{ item.ko | default: item.en | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></li>
+    {%- endfor %}
+  </ul>
+  {%- if news.items.size > shown %}
+  <details class="home-news-older">
+    <summary><span class="lang-en">Older news</span><span class="lang-kr" style="display:none">이전 소식</span></summary>
+    <ul class="home-news-list">
+      {%- for item in news.items offset: shown %}
+      <li><strong class="home-news-date">{{ item.date }}</strong> : <span class="lang-en">{{ item.en | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span><span class="lang-kr" style="display:none">{{ item.ko | default: item.en | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></li>
+      {%- endfor %}
+    </ul>
+  </details>
+  {%- endif %}
+</section>

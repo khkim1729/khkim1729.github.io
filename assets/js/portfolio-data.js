@@ -5,8 +5,6 @@
   const FALLBACK_URL = '/assets/data/portfolio-data.json';
   const CV_FALLBACK_URL = '/assets/data/cv-content.json';
   const PROJECT_SHOWCASE_URL = '/assets/data/project-showcase.json';
-  const IMSI_PEOPLE_URL =
-    'https://docs.google.com/spreadsheets/d/1nr8EWtSU3Y50oK7oeKvwIZ1tHBUMmOhiSjtFYYufSYI/gviz/tq';
   const cache = new Map();
   const remoteLoads = new Map();
   const remoteStates = new Map();
@@ -14,7 +12,7 @@
   const syncStatusByRoot = new WeakMap();
   const REMOTE_TIMEOUT_MS = 30000;
   const REMOTE_ATTEMPTS = 2;
-  const SESSION_CACHE_PREFIX = 'portfolio-sheet-v6:';
+  const SESSION_CACHE_PREFIX = 'portfolio-sheet-v7:';
   const PREFETCH_SHEETS = window.PORTFOLIO_PREFETCH_SHEETS || [
     'CV_Content', 'Professional_Credentials', 'Publications',
     'Projects', 'Project_Content', 'Learning_Videos', 'DB_People'
@@ -65,7 +63,9 @@
     'Won Jae Lee': 'https://smc.skku.edu/doctor/main/main.do?mId=1&medDrSeq=286',
     'Sumin Lee': 'https://suminxlee.com/',
     'Hyunsu Go': 'https://gohyunsu.github.io/',
-    'Sieun Hyeon': 'https://hyeonsieun.github.io/'
+    'Sieun Hyeon': 'https://hyeonsieun.github.io/',
+    'Seongbin Park': 'https://imsilab.github.io/imsi/authors/undergraduate_interns/seongbin-park/',
+    'Jaeyeol Lim': 'https://imsilab.github.io/imsi/authors/student_researchers/jaeyeol-lim/'
   }).map(([name, url]) => [name.toLowerCase(), url]));
 
   function currentLanguage() {
@@ -163,46 +163,6 @@
     } finally {
       clearTimeout(timer);
     }
-  }
-
-  async function fetchTextWithTimeout(url, timeoutMs) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
-    try {
-      const response = await fetch(url, {
-        signal: controller.signal,
-        cache: 'no-store'
-      });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      return await response.text();
-    } finally {
-      clearTimeout(timer);
-    }
-  }
-
-  function parseGoogleVisualization(text) {
-    const start = text.indexOf('{');
-    const end = text.lastIndexOf('}');
-    if (start < 0 || end < start) throw new Error('Invalid Google Sheets response');
-    const payload = JSON.parse(text.slice(start, end + 1));
-    if (payload.status && payload.status !== 'ok') {
-      throw new Error('Google Sheets query failed');
-    }
-    const table = payload.table || {};
-    const headers = (table.cols || []).map((column, index) =>
-      String(column.label || `Column_${index}`).trim()
-    );
-    return (table.rows || []).map(row => {
-      const result = {};
-      const cells = row.c || [];
-      headers.forEach((header, index) => {
-        const cell = cells[index];
-        const value = cell && cell.v != null ? cell.v : '';
-        result[header] = value;
-        result[`Column_${index}`] = value;
-      });
-      return result;
-    });
   }
 
   async function fallback() {
@@ -395,35 +355,6 @@
 
   function loadRemote(name) {
     if (remoteLoads.has(name)) return remoteLoads.get(name);
-
-    if (name === 'DB_People') {
-      const peoplePromise = (async () => {
-        try {
-          const query = new URLSearchParams({
-            tqx: `out:json;reqId:${Date.now()}`,
-            sheet: 'DB_People',
-            headers: '1'
-          });
-          const text = await fetchTextWithTimeout(`${IMSI_PEOPLE_URL}?${query}`, 5000);
-          const rows = parseGoogleVisualization(text);
-          cache.set(name, rows);
-          cacheSources.set(name, 'remote');
-          writeSessionSheet(name, rows);
-          document.dispatchEvent(new CustomEvent('portfolio:dataupdated', {
-            detail: {sheet: name}
-          }));
-          return rows;
-        } catch (error) {
-          console.warn('IMSI DB_People live update unavailable:', error.message);
-          return null;
-        }
-      })();
-      remoteLoads.set(name, peoplePromise);
-      peoplePromise.then(() => {
-        if (remoteLoads.get(name) === peoplePromise) remoteLoads.delete(name);
-      });
-      return peoplePromise;
-    }
 
     if (!API_URL) return;
     setRemoteState(name, 'loading');

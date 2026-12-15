@@ -211,3 +211,13 @@ body.learning-video-modal-open { overflow: hidden; }
   .portfolio-sync-orb, .portfolio-sync-track span { animation: none; }
   .portfolio-sync-status { transition: none; }
 }
+
+/* Home page News (junst-style one-liners) */
+.home-news { margin: 2rem 0 2.5rem; }
+.home-news h2 { margin-bottom: .75rem; }
+.home-news-list { list-style: disc; padding-left: 1.2rem; margin: 0; }
+.home-news-list li { margin: .35rem 0; line-height: 1.6; }
+.home-news-list li > span[style*="block"] { display: inline !important; }
+.home-news-date { white-space: nowrap; }
+.home-news-older { margin-top: .5rem; }
+.home-news-older summary { cursor: pointer; color: #0085a1; font-weight: 600; }
