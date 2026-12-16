@@ -283,9 +283,11 @@ class BrowserSmokeTests(unittest.TestCase):
           })();
         """)
         self.assertNotIn("error", result)
-        self.assertEqual(12, result["lectures"])
+        self.assertEqual(17, result["lectures"])
         self.assertEqual([
-            "Mar. 2, 2018 – Present", "Oct. 23, 2026",
+            "Mar. 2, 2018 – Present", "Nov. 24, 2026 and Nov. 25, 2026",
+            "Nov. 13, 2026", "Nov. 3, 2026", "Oct. 30, 2026 – Nov. 2, 2026",
+            "Oct. 28, 2026 – Oct. 30, 2026", "Oct. 23, 2026",
             "Aug. 29, 2026 and Sep. 1, 2026", "Jun. 1, 2024 – Aug. 30, 2026",
             "Jul. 1, 2026", "Apr. 21, 2026", "Oct. 5, 2023 – Dec. 30, 2025",
             "Apr. 25, 2025", "Aug. 23, 2020 – Feb. 16, 2024",
@@ -320,7 +322,7 @@ class BrowserSmokeTests(unittest.TestCase):
             patent.description_en = 'Registration No.: 10-3010471-0000';
             patent.description_ko = '특허등록번호: 10-3010471-0000';
             rows.push({
-              content_id: 'CV_LEC_013', section_id: 'lectures',
+              content_id: 'CV_LEC_099', section_id: 'lectures',
               section_title_en: 'Lectures & Teaching', section_title_ko: '강의 및 교육',
               entry_type: 'entry', title_en: 'New Sheet Lecture', title_ko: '신규 시트 강의',
               subtitle_en: 'Added directly in Google Sheets', subtitle_ko: '구글시트에서 직접 추가',

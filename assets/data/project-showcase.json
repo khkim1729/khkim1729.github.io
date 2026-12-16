@@ -186,6 +186,178 @@
       "contribution_ko": "2개 대조군 계열과 1개 비공개·익명화 도서 말뭉치를 사용하는 4단계 키 기반 선택지 순서 절차를 구조화하여 벤치마크 버전·비밀 키·반복 탐침·불확실성 보고 사이의 추적성을 확보했습니다.",
       "scope_metrics": [{"value":"4","label_en":"audit stages","label_ko":"감사 단계"},{"value":"2","label_en":"control families","label_ko":"대조군 계열"},{"value":"1","label_en":"controlled private corpus","label_ko":"통제 비공개 말뭉치"}],
       "cover_image_url": "/assets/img/portfolio/projects/generated/fbi-cover.svg", "github_link": "", "paper_or_demo_link": "", "sort_date": "2026-10-15", "display_order": 4, "is_visible": true
+    },
+    {
+      "github_link": "",
+      "paper_or_demo_link": "",
+      "is_visible": true,
+      "project_id": "PROJ_HOTBOARD",
+      "slug": "hotboard",
+      "title_en": "HotBoard: Research Lab Operations Platform",
+      "title_ko": "HotBoard: 연구실 운영 플랫폼",
+      "summary_en": "A multi-lab SaaS that brings paper studies, publications, members, interns, files, and permissions into one place for university research labs.",
+      "summary_ko": "스터디·논문·멤버·인턴·자료실·권한까지 대학 연구실 운영을 한 화면에 모은 멀티 연구실 SaaS입니다.",
+      "tags": "Next.js; Supabase; Lab Operations; SaaS",
+      "categories": "Software;GenAI",
+      "period_en": "Dec. 2026 – Present · Beta",
+      "period_ko": "2026년 12월 – 현재 · 베타",
+      "organization_en": "BAEKCODE",
+      "organization_ko": "BAEKCODE (백코드)",
+      "role_en": "Founder · product planning, full-stack development, and operations",
+      "role_ko": "대표 · 서비스 기획, 풀스택 개발 및 운영",
+      "contribution_en": "Launched on Dec. 3, 2026 and shipped 253 commits in two weeks. Replaced study assignments in group chats, member rosters in spreadsheets, and paper lists in shared drives with one per-lab data model, now used by five labs at Seoul National University and Kookmin University. It also serves as the database behind this website and the IMSI Lab homepage.",
+      "contribution_ko": "2026년 12월 3일 시작해 2주간 253번 커밋으로 베타를 출시했습니다. 단톡방의 스터디 배정, 엑셀 명단, 드라이브 논문 목록을 연구실별 데이터 하나로 모았고, 현재 서울대·국민대 5개 연구실이 사용합니다. 이 홈페이지와 IMSI Lab 홈페이지의 데이터베이스이기도 합니다.",
+      "scope_metrics": [
+        {
+          "value": "5",
+          "label_en": "labs onboarded",
+          "label_ko": "사용 연구실"
+        },
+        {
+          "value": "59",
+          "label_en": "study sessions",
+          "label_ko": "스터디 회차"
+        },
+        {
+          "value": "86",
+          "label_en": "lab papers managed",
+          "label_ko": "관리 논문"
+        }
+      ],
+      "cover_image_url": "/assets/img/portfolio/projects/work/hotboard-cover.webp",
+      "site_link": "https://hotboard-beta.vercel.app",
+      "document_link": "https://drive.google.com/file/d/1jmVrNlAL00_cJXZUNMUU6iNwoJjaCQXJ/view",
+      "sort_date": "2026-12-16",
+      "display_order": 5
+    },
+    {
+      "github_link": "",
+      "paper_or_demo_link": "",
+      "is_visible": true,
+      "project_id": "PROJ_INTLAS",
+      "slug": "intlas",
+      "title_en": "INTLAS: INTWEEN Work Hub and Proposal AX",
+      "title_ko": "INTLAS: 인트윈 업무 허브 · 제안요청서 AX",
+      "summary_en": "An internal portal that links bid-notice collection, RFP reading, automatic filling of HWP/HWPX forms, proposal drafts, and certificate issuance.",
+      "summary_ko": "입찰공고 수집, 제안요청서 읽기, 별지 서식(HWP/HWPX) 자동 작성, 제안서 초안, 증명서 발급까지 이어 주는 사내 포털입니다.",
+      "tags": "Document Automation; RFP; HWPX; LLM",
+      "categories": "Document AI;GenAI;Software",
+      "period_en": "2026 · INTWEEN",
+      "period_ko": "2026 · 인트윈",
+      "organization_en": "INTWEEN · New Business Team",
+      "organization_ko": "인트윈 신사업팀",
+      "role_en": "Planning and development of the proposal-automation platform",
+      "role_ko": "제안·입찰 자동화 사내 플랫폼 기획 및 풀스택 개발",
+      "contribution_en": "Turned the manual work of copying a 33-person roster and 224 project records into Korean HWP bid forms into an upload-and-click flow. Reference data fills the form first and AI completes the remaining fields, with employee names replaced by IDs before any AI call to protect personal data.",
+      "contribution_ko": "제안서마다 통합명부 33명과 수행실적 224건을 한글 서식에 옮겨 적던 일을 \"파일 올리고 버튼 하나\"로 줄였습니다. 기준 데이터로 먼저 채우고 남은 칸만 AI가 채우며, AI에는 직원 이름을 번호로 바꿔 보내 개인정보를 보호합니다.",
+      "scope_metrics": [
+        {
+          "value": "33",
+          "label_en": "staff records",
+          "label_ko": "재직 인력"
+        },
+        {
+          "value": "224",
+          "label_en": "project records",
+          "label_ko": "수행실적"
+        },
+        {
+          "value": "338",
+          "label_en": "bid notices collected",
+          "label_ko": "수집 입찰공고"
+        }
+      ],
+      "cover_image_url": "/assets/img/portfolio/projects/work/intlas-cover.webp",
+      "site_link": "https://project-5gvbd.vercel.app/",
+      "document_link": "https://drive.google.com/file/d/1B0W1uqs3mQ5AlQS7ygFMkf18nRBVDICM/view",
+      "sort_date": "2026-12-15",
+      "display_order": 6
+    },
+    {
+      "github_link": "",
+      "paper_or_demo_link": "",
+      "is_visible": true,
+      "project_id": "PROJ_NONGGEUMWON",
+      "slug": "nonggeumwon-pre-investment",
+      "title_en": "Pre-Investment Support Program Operations Platform",
+      "title_ko": "농금원 투자 전 지원사업 운영 플랫폼",
+      "summary_en": "An operations platform for a public pre-investment support program, covering intake, consultant assignment, reports, IR events, and quarterly settlement.",
+      "summary_ko": "경영체 접수부터 컨설턴트 배정·보고서·IR·정산까지 「투자 전 지원사업」 운영 전 과정을 한 화면에서 처리하는 플랫폼입니다.",
+      "tags": "B2G; Workflow Automation; Dashboard",
+      "categories": "Software;Document AI",
+      "period_en": "2026 · INTWEEN × Agricultural Policy Insurance & Finance Service",
+      "period_ko": "2026 · 인트윈 × 농업정책보험금융원",
+      "organization_en": "INTWEEN · New Business Team",
+      "organization_ko": "인트윈 신사업팀",
+      "role_en": "Planning and development of the program-operations platform",
+      "role_ko": "위탁사업 운영 관리 플랫폼 기획 및 풀스택 개발",
+      "contribution_en": "Uploading the weekly intake spreadsheet registers 263 agri-businesses without duplicates; the dashboard surfaces unassigned visits and missing reports as numbers, and management logs, billing sheets, and review-opinion slides for the agency are generated with one click.",
+      "contribution_ko": "주간 접수 엑셀을 올리면 263개 경영체가 중복 없이 등록되고, 대시보드가 미배정·미방문·보고서 누락을 숫자로 보여 주며, 농금원 보고용 관리일지·청구내역과 검토의견서 PPT가 버튼 하나로 만들어집니다.",
+      "scope_metrics": [
+        {
+          "value": "263",
+          "label_en": "businesses managed",
+          "label_ko": "관리 경영체"
+        },
+        {
+          "value": "10",
+          "label_en": "consultants assigned",
+          "label_ko": "배정 컨설턴트"
+        },
+        {
+          "value": "15",
+          "label_en": "IR events",
+          "label_ko": "IR 사업설명회"
+        }
+      ],
+      "cover_image_url": "/assets/img/portfolio/projects/work/nonggeumwon-cover.webp",
+      "site_link": "https://project-xp3rf.vercel.app/",
+      "document_link": "https://drive.google.com/file/d/1fywv9ylSfK3r5PZtL35euQyzMqlgi6Ap/view",
+      "sort_date": "2026-12-14",
+      "display_order": 7
+    },
+    {
+      "github_link": "",
+      "paper_or_demo_link": "",
+      "is_visible": true,
+      "project_id": "PROJ_AI_VOUCHER",
+      "slug": "ai-voucher-final-report",
+      "title_en": "AI Voucher Final Report: B2B sLLM and RAG Mentoring Assistant",
+      "title_ko": "AI바우처 결과보고서: B2B sLLM·RAG 직무 멘토링 어시스턴트",
+      "summary_en": "The final-evaluation package for a government AI Voucher project that moved an AI job-mentoring service from a general LLM API to an on-premise sLLM with RAG.",
+      "summary_ko": "AI 직무 멘토링 서비스를 범용 LLM API에서 온프레미스 sLLM + RAG 구조로 전환한 AI바우처 과제의 최종평가 제출 패키지입니다.",
+      "tags": "sLLM; RAG; LoRA; Government R&D Report",
+      "categories": "LLM & NLP;GenAI;Document AI",
+      "period_en": "Submitted Dec. 1–2, 2026",
+      "period_ko": "2026년 12월 1–2일 제출",
+      "organization_en": "INTWEEN × INSIGHTER (NIPA · KAIT AI Voucher)",
+      "organization_ko": "인트윈 × 인사이터 (NIPA·KAIT AI바우처)",
+      "role_en": "Author of the final report, evaluation deck, and evidence package",
+      "role_ko": "결과보고서·최종평가 발표자료·증빙 패키지 작성",
+      "contribution_en": "Restructured the report to the final-report template and linked every performance and outcome figure to measured values and attached evidence. All four performance indicators met their targets in third-party KOLAS testing, and 7 of 10 outcome goals reached 100% or more.",
+      "contribution_ko": "결과보고서 양식에 맞춰 내용을 다시 구성하고, 실제로 측정하거나 받은 값만 넣는 원칙으로 성과·성능 수치와 증빙을 하나하나 연결했습니다. 성능지표 4종은 제3자 시험(KOLAS)에서 모두 목표를 달성했고, 성과목표 10건 중 7건이 100% 이상입니다.",
+      "scope_metrics": [
+        {
+          "value": "4/4",
+          "label_en": "performance targets met",
+          "label_ko": "성능지표 달성"
+        },
+        {
+          "value": "7/10",
+          "label_en": "outcome goals at 100%+",
+          "label_ko": "성과목표 100% 이상"
+        },
+        {
+          "value": "88.3%",
+          "label_en": "answer-quality consistency",
+          "label_ko": "품질 일관성"
+        }
+      ],
+      "cover_image_url": "/assets/img/portfolio/projects/work/ai-voucher-cover.webp",
+      "site_link": "",
+      "document_link": "https://drive.google.com/file/d/1TXb5zjxYW9ugj5ijrJLubo7dwDSstOcZ/view",
+      "sort_date": "2026-12-02",
+      "display_order": 8
     }
   ],
   "content": [
@@ -263,6 +435,174 @@
     {"content_id":"PC_017","project_id":"PROJ_FBI","block_type":"paragraph","title_en":"Problem & Motivation","title_ko":"문제와 동기","content_en":"Public benchmarks are repeatedly copied into repositories, tutorials, model corpora, and synthetic instruction sets. When a model scores unusually well, evaluators need evidence that distinguishes genuine reasoning from malicious or accidental exposure. FBI—Framework for Benchmark Integrity—introduces keyed option-order fingerprints as a verification mechanism for multiple-choice LLM benchmarks.","content_ko":"공개 벤치마크는 저장소, 튜토리얼, 모델 학습 말뭉치 및 합성 지시 데이터로 반복 복제됩니다. 모델 성능이 비정상적으로 높을 때 진정한 추론과 악의적·우발적 노출을 구분할 근거가 필요합니다. FBI(Framework for Benchmark Integrity)는 객관식 LLM 벤치마크를 검증하기 위한 키 기반 선택지 순서 지문을 제안합니다.","media_url":"/assets/img/portfolio/projects/generated/fbi-cover.svg","caption_en":"Keyed option-order fingerprints for benchmark-integrity verification","caption_ko":"벤치마크 무결성 검증을 위한 키 기반 선택지 순서 지문","display_order":10,"is_visible":true},
     {"content_id":"PC_017_B","project_id":"PROJ_FBI","block_type":"paragraph","title_en":"Fingerprinting Protocol","title_ko":"지문 생성 절차","content_en":"A private key controls reproducible option-order variants while preserving the semantic question and correct answer. Canary-like variants are inserted or retained under a documented protocol, then model responses are decoded against the key. Because ordinary benchmark accuracy and fingerprint evidence are reported separately, the audit does not redefine correctness or require public disclosure of the secret mapping.","content_ko":"비공개 키로 의미와 정답을 유지하는 선택지 순서 변형을 재현 가능하게 제어합니다. 문서화된 절차에 따라 카나리아 형태의 변형을 구성하고 모델 응답을 키와 대조해 해석합니다. 일반 벤치마크 정확도와 지문 근거를 분리해 보고하므로 정답 기준을 바꾸거나 비밀 매핑을 공개할 필요가 없습니다.","media_url":"/assets/img/portfolio/projects/generated/fbi-protocol.svg","caption_en":"Private-key generation, probing, statistical verification and audit reporting","caption_ko":"비공개 키 생성, 모델 탐침, 통계 검증 및 감사 보고","display_order":20,"is_visible":true},
     {"content_id":"PC_017_C","project_id":"PROJ_FBI","block_type":"paragraph","title_en":"Verification & Controls","title_ko":"검증과 대조군","content_en":"The analysis compares observed keyed response patterns with chance behavior and benign perturbation controls. Predeclared decision rules, repeated probes, key rotation, and uncertainty reporting reduce the risk of declaring contamination from one surprising answer. The framework is designed as evidence for an integrity investigation—not as a standalone accusation—and keeps an explicit chain between benchmark version, key, probe, and report.","content_ko":"관측된 키 기반 응답 패턴을 우연 수준 및 정상적인 변형 대조군과 비교합니다. 사전 정의한 판단 규칙, 반복 탐침, 키 교체 및 불확실성 보고로 하나의 예상 밖 답변만 보고 오염을 선언하는 위험을 줄입니다. 이 프레임워크는 단독 비난 수단이 아니라 무결성 조사 근거로 설계하며 벤치마크 버전, 키, 탐침 및 보고서 사이의 명확한 연결을 유지합니다.","media_url":"","caption_en":"","caption_ko":"","display_order":30,"is_visible":true},
-    {"content_id":"PC_017_D","project_id":"PROJ_FBI","block_type":"paragraph","title_en":"Research Use Case","title_ko":"연구 활용 사례","content_en":"The project also explores controlled use of private, anonymized book text—including The Great White by Kyeonghun Kim under the pen name Sunyul Baek—as train/test material for studying whether a model exposes a planted fingerprint. This controlled corpus supports mechanism testing without claiming that naturally occurring memorization and malicious contamination are identical. The paper is currently under review for NAACL 2027.","content_ko":"필명 Sunyul Baek으로 출간한 김경훈의 소설 The Great White를 포함한 비공개·익명화 도서 텍스트를 통제된 학습/평가 자료로 활용하여 모델이 삽입된 지문을 드러내는지 연구합니다. 이 통제 말뭉치는 자연 발생적 암기와 악의적 오염을 동일시하지 않으면서 검증 메커니즘을 시험할 수 있게 합니다. 논문은 현재 NAACL 2027 심사 중입니다.","media_url":"","caption_en":"","caption_ko":"","display_order":40,"is_visible":true}
+    {"content_id":"PC_017_D","project_id":"PROJ_FBI","block_type":"paragraph","title_en":"Research Use Case","title_ko":"연구 활용 사례","content_en":"The project also explores controlled use of private, anonymized book text—including The Great White by Kyeonghun Kim under the pen name Sunyul Baek—as train/test material for studying whether a model exposes a planted fingerprint. This controlled corpus supports mechanism testing without claiming that naturally occurring memorization and malicious contamination are identical. The paper is currently under review for NAACL 2027.","content_ko":"필명 Sunyul Baek으로 출간한 김경훈의 소설 The Great White를 포함한 비공개·익명화 도서 텍스트를 통제된 학습/평가 자료로 활용하여 모델이 삽입된 지문을 드러내는지 연구합니다. 이 통제 말뭉치는 자연 발생적 암기와 악의적 오염을 동일시하지 않으면서 검증 메커니즘을 시험할 수 있게 합니다. 논문은 현재 NAACL 2027 심사 중입니다.","media_url":"","caption_en":"","caption_ko":"","display_order":40,"is_visible":true},
+    {
+      "content_id": "PROJ_HOTBOARD_A",
+      "project_id": "PROJ_HOTBOARD",
+      "block_type": "paragraph",
+      "title_en": "Background",
+      "title_ko": "배경",
+      "content_en": "Before HotBoard, presenter, AIDER, and questioner assignments for the weekly paper study lived in group chats and spreadsheets, member rosters and teams in Excel, and paper and poster files behind scattered Drive links. Every time someone joined or left, several places had to be edited by hand, and nobody could tell who had changed what.",
+      "content_ko": "HotBoard 이전에는 주간 논문 스터디의 발표자·AIDER·질문자 배정을 단톡방과 시트로, 구성원 명단과 팀을 엑셀로, 논문·포스터 파일을 드라이브 링크로 따로 관리했습니다. 사람이 들고 날 때마다 여러 곳을 고쳐야 했고 누가 무엇을 바꿨는지 남지 않았습니다.",
+      "media_url": "/assets/img/portfolio/projects/work/hotboard-overview.webp",
+      "caption_en": "HotBoard overview",
+      "caption_ko": "HotBoard 한눈에 보기",
+      "display_order": 10,
+      "is_visible": true
+    },
+    {
+      "content_id": "PROJ_HOTBOARD_B",
+      "project_id": "PROJ_HOTBOARD",
+      "block_type": "paragraph",
+      "title_en": "What It Does",
+      "title_ko": "주요 기능",
+      "content_en": "Choosing a lab connects study sessions, papers, members, interns, and the file archive through one data model. Session roles are assigned fairly and automatically, teams and permissions change by dragging cards, and the admin view shows approvals and an audit log. Every change is confirmed before it applies and can be reverted. Lab heads, admins, and team leads each get role-specific permissions, and each lab is isolated from the others.",
+      "content_ko": "연구실을 고르면 스터디 회차·논문·멤버·인턴·자료실이 한 데이터로 연결됩니다. 회차 역할은 공정하게 자동 배정되고, 팀과 권한은 카드를 끌어서 바꾸며, 관리자 화면에서 승인과 감사 로그를 확인합니다. 모든 변경은 확인 후 적용되고 되돌릴 수 있으며, 랩장·관리자·팀장별 권한과 연구실 간 데이터 분리를 지원합니다.",
+      "media_url": "/assets/img/portfolio/projects/work/hotboard-feature.webp",
+      "caption_en": "Study, paper, and member screens",
+      "caption_ko": "스터디·논문·멤버 화면",
+      "display_order": 20,
+      "is_visible": true
+    },
+    {
+      "content_id": "PROJ_HOTBOARD_C",
+      "project_id": "PROJ_HOTBOARD",
+      "block_type": "paragraph",
+      "title_en": "Documentation",
+      "title_ko": "설명서",
+      "content_en": "A page-by-page walkthrough of every screen and feature, with operating scenarios and a hand-over guide, is available in the linked PDF document.",
+      "content_ko": "화면별·기능별 상세 설명과 업무 시나리오, 운영 인수인계 내용은 연결된 PDF 설명서에 정리되어 있습니다.",
+      "media_url": "",
+      "caption_en": "",
+      "caption_ko": "",
+      "display_order": 30,
+      "is_visible": true
+    },
+    {
+      "content_id": "PROJ_INTLAS_A",
+      "project_id": "PROJ_INTLAS",
+      "block_type": "paragraph",
+      "title_en": "Background",
+      "title_ko": "배경",
+      "content_en": "For every public tender, staff searched the national procurement portal by hand and filled the attachment forms of the RFP (application, company profile, personnel, résumés, and past projects) by copying cell after cell from the staff roster and project spreadsheets into Korean HWP files. Certificates of employment and experience had to be requested from a manager and typed up each time.",
+      "content_ko": "입찰 때마다 나라장터를 직접 검색하고, 제안요청서 HWP의 별지 서식(입찰참가신청서·일반현황·참여인력·이력·수행실적 등)을 통합명부·실적 엑셀에서 한 칸씩 복사해 채웠습니다. 재직·경력증명서도 담당자에게 요청해 한글로 만들어 받아야 했습니다.",
+      "media_url": "/assets/img/portfolio/projects/work/intlas-overview.webp",
+      "caption_en": "INTLAS overview",
+      "caption_ko": "INTLAS 한눈에 보기",
+      "display_order": 10,
+      "is_visible": true
+    },
+    {
+      "content_id": "PROJ_INTLAS_B",
+      "project_id": "PROJ_INTLAS",
+      "block_type": "paragraph",
+      "title_en": "What It Does",
+      "title_ko": "주요 기능",
+      "content_en": "Bid notices are now collected automatically by keyword. Uploading an RFP produces filled HWP/HWPX forms: fields are completed from the reference data first and only the remaining blanks are drafted by AI. Revised RFPs can be compared, and the same data flows into detailed work plans, proposal slide drafts, and certificate issuance. The hub also covers the org chart, corporate cards, and leave management.",
+      "content_ko": "공고가 키워드로 자동 수집되고, 제안요청서를 올리면 별지 서식 빈칸을 기준 데이터로 먼저, 남은 칸은 AI로 채운 한글 파일이 나옵니다. 개정본 비교, 세부계획안, 제안서 PPT 초안, 증명서 발급까지 같은 데이터로 이어지며 조직도·법인카드·휴가 관리도 함께 처리합니다.",
+      "media_url": "/assets/img/portfolio/projects/work/intlas-feature.webp",
+      "caption_en": "Automatic form filling for bid documents",
+      "caption_ko": "입찰 별지 서식 자동 채우기",
+      "display_order": 20,
+      "is_visible": true
+    },
+    {
+      "content_id": "PROJ_INTLAS_C",
+      "project_id": "PROJ_INTLAS",
+      "block_type": "paragraph",
+      "title_en": "Documentation",
+      "title_ko": "설명서",
+      "content_en": "A page-by-page walkthrough of every screen and feature, with operating scenarios and a hand-over guide, is available in the linked PDF document.",
+      "content_ko": "화면별·기능별 상세 설명과 업무 시나리오, 운영 인수인계 내용은 연결된 PDF 설명서에 정리되어 있습니다.",
+      "media_url": "",
+      "caption_en": "",
+      "caption_ko": "",
+      "display_order": 30,
+      "is_visible": true
+    },
+    {
+      "content_id": "PROJ_NONGGEUMWON_A",
+      "project_id": "PROJ_NONGGEUMWON",
+      "block_type": "paragraph",
+      "title_en": "Background",
+      "title_ko": "배경",
+      "content_en": "The 2026 Pre-Investment Support Program runs 90 business diagnoses, 330 tailored consulting sessions, and 15 investor-relations events. Previously, staff opened password-protected weekly intake spreadsheets and copied them by hand, tracked consultant assignments, visits, and report submissions in personal spreadsheets and email, filled quarterly logs and billing statements manually, and wrote a separate AC/VC recruitment email for every IR event.",
+      "content_ko": "「2026 투자 전 지원사업」은 경영체 기업진단 90건, 맞춤형 컨설팅 330건, 사업설명회(IR) 15회를 운영합니다. 기존에는 암호 걸린 주간 접수 엑셀을 사람이 열어 복사하고, 컨설턴트 배정·방문 일정·보고서 제출 여부를 각자 엑셀과 메일로 관리했으며, 분기마다 관리일지·청구내역을 수작업으로 채우고 IR마다 AC/VC 모집 메일을 따로 작성했습니다.",
+      "media_url": "/assets/img/portfolio/projects/work/nonggeumwon-overview.webp",
+      "caption_en": "Program overview",
+      "caption_ko": "사업 운영 한눈에 보기",
+      "display_order": 10,
+      "is_visible": true
+    },
+    {
+      "content_id": "PROJ_NONGGEUMWON_B",
+      "project_id": "PROJ_NONGGEUMWON",
+      "block_type": "paragraph",
+      "title_en": "What It Does",
+      "title_ko": "주요 기능",
+      "content_en": "Uploading the intake spreadsheet registers businesses automatically with duplicates removed, and the dashboard reports unassigned, unvisited, and missing-report counts. Assignment, notification email, and scheduling run as one flow; review opinions, report status, an IR calendar, and quarterly settlement live in the same place, and the agency-format management log, billing XLSX, and review-opinion PPT are generated with one click.",
+      "content_ko": "엑셀을 올리면 중복을 걸러 자동 등록되고, 대시보드가 미배정·미방문·보고서 누락을 숫자로 알려 줍니다. 배정 → 안내 메일 → 일정 조율이 한 흐름으로 이어지고, 검토 의견서·보고 현황·IR 캘린더·분기 정산을 한곳에서 처리하며, 농금원 보고용 관리일지·청구내역 XLSX와 검토의견서 PPT가 버튼 하나로 만들어집니다.",
+      "media_url": "/assets/img/portfolio/projects/work/nonggeumwon-feature.webp",
+      "caption_en": "Consultant assignment workflow",
+      "caption_ko": "컨설턴트 배정 화면",
+      "display_order": 20,
+      "is_visible": true
+    },
+    {
+      "content_id": "PROJ_NONGGEUMWON_C",
+      "project_id": "PROJ_NONGGEUMWON",
+      "block_type": "paragraph",
+      "title_en": "Documentation",
+      "title_ko": "설명서",
+      "content_en": "A page-by-page walkthrough of every screen and feature, with operating scenarios and a hand-over guide, is available in the linked PDF document.",
+      "content_ko": "화면별·기능별 상세 설명과 업무 시나리오, 운영 인수인계 내용은 연결된 PDF 설명서에 정리되어 있습니다.",
+      "media_url": "",
+      "caption_en": "",
+      "caption_ko": "",
+      "display_order": 30,
+      "is_visible": true
+    },
+    {
+      "content_id": "PROJ_AI_VOUCHER_A",
+      "project_id": "PROJ_AI_VOUCHER",
+      "block_type": "paragraph",
+      "title_en": "Background",
+      "title_ko": "배경",
+      "content_en": "The AI job-mentoring service depended on a general-purpose LLM API, which meant HR data left the company, answers ignored company context, and costs grew with usage. The final report followed a template very different from the interim report, so the content could not simply be carried over, and the source material was scattered across chats, email, and shared drafts.",
+      "content_ko": "AI 직무 멘토링 서비스는 범용 LLM API에 의존해 보안(HRD 데이터 외부 전송)·품질(기업 맥락 미반영)·비용(사용량 비례 과금)의 한계가 있었습니다. 결과보고서는 중간보고서와 목차가 달라 그대로 옮길 수 없었고, 자료는 카카오톡·메일·공유 초안에 흩어져 있었습니다.",
+      "media_url": "/assets/img/portfolio/projects/work/ai-voucher-overview.webp",
+      "caption_en": "Project overview",
+      "caption_ko": "과제 한눈에 보기",
+      "display_order": 10,
+      "is_visible": true
+    },
+    {
+      "content_id": "PROJ_AI_VOUCHER_B",
+      "project_id": "PROJ_AI_VOUCHER",
+      "block_type": "paragraph",
+      "title_en": "What It Does",
+      "title_ko": "주요 기능",
+      "content_en": "The project replaced the API with an on-premise Logos-based sLLM plus RAG, including model selection, LoRA adapter training, a GPU server build, and three AI modules. The submitted package contains the HWPX final report (v27), a 30-page evaluation deck, a one-page project summary, the outcome table, and five evidence attachments, reporting KRW 108 million in revenue, one patent, and five new hires.",
+      "content_ko": "범용 API를 Logos 기반 온프레미스 sLLM + RAG 구조로 전환하면서 모델 선정, LoRA 어댑터 학습, GPU 서버 구성, AI 모듈 3종을 정리했습니다. 제출 패키지는 결과보고서 HWPX(v27), 최종평가 발표자료 30쪽, 과제편람 1쪽, 성과총괄표, 증빙 5종으로 구성되며 매출 1.08억 원·특허 1건·신규 채용 5명을 보고했습니다.",
+      "media_url": "/assets/img/portfolio/projects/work/ai-voucher-feature.webp",
+      "caption_en": "Performance indicators and evidence",
+      "caption_ko": "성능지표와 증빙",
+      "display_order": 20,
+      "is_visible": true
+    },
+    {
+      "content_id": "PROJ_AI_VOUCHER_C",
+      "project_id": "PROJ_AI_VOUCHER",
+      "block_type": "paragraph",
+      "title_en": "Documentation",
+      "title_ko": "설명서",
+      "content_en": "A page-by-page walkthrough of every screen and feature, with operating scenarios and a hand-over guide, is available in the linked PDF document.",
+      "content_ko": "화면별·기능별 상세 설명과 업무 시나리오, 운영 인수인계 내용은 연결된 PDF 설명서에 정리되어 있습니다.",
+      "media_url": "",
+      "caption_en": "",
+      "caption_ko": "",
+      "display_order": 30,
+      "is_visible": true
+    }
   ]
 }

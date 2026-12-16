@@ -221,3 +221,25 @@ body.learning-video-modal-open { overflow: hidden; }
 .home-news-date { white-space: nowrap; }
 .home-news-older { margin-top: .5rem; }
 .home-news-older summary { cursor: pointer; color: #0085a1; font-weight: 600; }
+
+/* Home page previews: projects, lectures, and photo moments */
+.home-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-top: 2.4rem; }
+.home-section-head h2 { margin: 0; }
+.home-section-head a { font-weight: 600; white-space: nowrap; }
+.home-project-grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.1rem; margin-top: 1rem; }
+.home-project-card h3 { font-size: 1.02rem; margin: .25rem 0 .4rem; line-height: 1.35; }
+.home-project-card p { font-size: .9rem; margin: 0; }
+.home-project-card .project-card-visual img { aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+.home-lecture-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.home-lecture-card { display: flex; flex-direction: column; gap: .25rem; padding: .6rem; border: 1px solid #e6e8ef; border-radius: 12px; color: inherit; text-decoration: none; background: #fff; transition: transform .15s, box-shadow .15s; }
+.home-lecture-card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(20, 30, 60, .08); text-decoration: none; }
+.home-lecture-card img, .home-lecture-placeholder { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: #f2f4f8; }
+.home-lecture-placeholder { display: grid; place-items: center; font-size: 2rem; }
+.home-lecture-card strong { font-size: .95rem; line-height: 1.3; margin-top: .3rem; }
+.home-lecture-card span { font-size: .82rem; color: #555; line-height: 1.35; }
+.home-lecture-card small { font-size: .78rem; color: #888; }
+.home-moments-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .6rem; margin-top: 1rem; }
+.home-moment { position: relative; display: block; border-radius: 10px; overflow: hidden; aspect-ratio: 4 / 3; background: #eef0f4; }
+.home-moment img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.home-moment:hover img { transform: scale(1.05); }
+.home-moment span { position: absolute; inset: auto 0 0 0; padding: .9rem .55rem .4rem; font-size: .76rem; line-height: 1.25; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, .72)); }

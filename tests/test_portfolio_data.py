@@ -37,7 +37,7 @@ class PortfolioDataTests(unittest.TestCase):
         payload = json.loads((ROOT / "assets/data/portfolio-data.json").read_text(encoding="utf-8"))
         self.assertEqual(52, len(payload["sheets"]["Publications"]))
         self.assertEqual(20, len(payload["sheets"]["Learning_Videos"]))
-        self.assertEqual(67, len(json.loads(
+        self.assertEqual(72, len(json.loads(
             (ROOT / "assets/data/cv-content.json").read_text(encoding="utf-8")
         )))
 
@@ -176,9 +176,10 @@ class PortfolioDataTests(unittest.TestCase):
             [row for row in rows if row.get("section_id") == "lectures"],
             key=lambda row: row["sort_date"], reverse=True,
         )
-        self.assertEqual(12, len(lectures))
+        self.assertEqual(17, len(lectures))
         self.assertEqual([
-            "CV_LEC_001", "CV_LEC_008", "CV_LEC_007", "CV_LEC_003", "CV_LEC_006",
+            "CV_LEC_001", "CV_LEC_017", "CV_LEC_016", "CV_LEC_015", "CV_LEC_014",
+            "CV_LEC_013", "CV_LEC_008", "CV_LEC_007", "CV_LEC_003", "CV_LEC_006",
             "CV_LEC_005", "CV_LEC_012", "CV_LEC_004", "CV_LEC_009",
             "CV_LEC_002", "CV_LEC_011", "CV_LEC_010",
         ], [row["content_id"] for row in lectures])
@@ -307,12 +308,12 @@ class PortfolioDataTests(unittest.TestCase):
         self.assertNotIn('data-section-filter=', page)
         self.assertIn("sectionExclude", javascript)
 
-    def test_project_snapshot_has_seventeen_projects_and_two_local_media_for_every_project(self):
+    def test_project_snapshot_has_twenty_one_projects_and_two_local_media_for_every_project(self):
         payload = json.loads((ROOT / "assets/data/project-showcase.json").read_text(encoding="utf-8"))
         projects = payload["projects"]
         content = payload["content"]
-        self.assertEqual(17, len(projects))
-        self.assertEqual(17, len({row["project_id"] for row in projects}))
+        self.assertEqual(21, len(projects))
+        self.assertEqual(21, len({row["project_id"] for row in projects}))
         self.assertTrue(all(row.get("categories") for row in projects))
         self.assertTrue(all(row.get("sort_date") for row in projects))
         self.assertTrue(all(row.get("cover_image_url", "").startswith("/assets/") for row in projects))
@@ -356,7 +357,8 @@ class PortfolioDataTests(unittest.TestCase):
             "portfolio", "rag-chatbot", "dewarpnext", "hyperspectral-ocr",
             "medical-document-ai", "document-validation", "neurips-correlated-failures",
             "neurips-capsule-vision", "hierarchy-aware-preference-optimization",
-            "fbi-benchmark-integrity",
+            "fbi-benchmark-integrity", "hotboard", "intlas",
+            "nonggeumwon-pre-investment", "ai-voucher-final-report",
         }, slugs)
 
     def test_project_page_has_shareable_detail_route_and_requested_categories(self):

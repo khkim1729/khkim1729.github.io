@@ -559,6 +559,19 @@
     const projects = (await getSheet('Projects'))
       .filter(row => row.is_visible === undefined || truthy(row.is_visible))
       .sort((a, b) => compareProjects(a, b, lang));
+    const limit = Number(root.dataset.limit || 0);
+    if (limit) {
+      root.innerHTML = `<div class="portfolio-project-grid home-project-grid">${projects.slice(0, limit).map(project => {
+        const title = localized(project, 'title', lang);
+        const detailUrl = `/projects/detail/?project=${encodeURIComponent(project.slug || project.project_id)}`;
+        return `<article class="portfolio-project-card home-project-card">
+          <a class="project-card-visual" href="${detailUrl}"><img src="${escapeHtml(project.cover_image_url)}" alt="${escapeHtml(title)}" loading="lazy"></a>
+          <div><p class="project-card-date">${escapeHtml(localized(project, 'period', lang) || String(project.sort_date || '').slice(0, 4))}</p>
+          <h3><a href="${detailUrl}">${escapeHtml(title)}</a></h3><p>${escapeHtml(localized(project, 'summary', lang))}</p></div>
+        </article>`;
+      }).join('')}</div>`;
+      return;
+    }
     const categoryCounts = new Map(PROJECT_CATEGORIES.map(category => [category,
       category === 'All' ? projects.length : projects.filter(project =>
         String(project.categories || '').split(';').map(item => item.trim()).includes(category)
@@ -580,7 +593,7 @@
         ${organization ? `<p class="project-card-organization">${escapeHtml(organization)}</p>` : ''}
         <p class="portfolio-tags">${escapeHtml(project.tags)}</p>
         <div class="project-category-chips">${categories.map(category => `<span>${escapeHtml(category)}</span>`).join('')}</div>
-        <div class="portfolio-actions"><a class="portfolio-chip" href="${detailUrl}">${lang === 'ko' ? '자세히 보기' : 'View Details'}</a>${actionLink(project.github_link, 'GitHub')}${actionLink(project.paper_or_demo_link, 'Paper / Demo')}</div></div>
+        <div class="portfolio-actions"><a class="portfolio-chip" href="${detailUrl}">${lang === 'ko' ? '자세히 보기' : 'View Details'}</a>${actionLink(project.site_link, lang === 'ko' ? '서비스 바로가기' : 'Live Site')}${actionLink(project.document_link, lang === 'ko' ? '설명서 (PDF)' : 'Docs (PDF)')}${actionLink(project.github_link, 'GitHub')}${actionLink(project.paper_or_demo_link, 'Paper / Demo')}</div></div>
       </article>`;
     }).join('')}</div>`;
     const count = root.querySelector('[data-project-filter-count]');
@@ -636,7 +649,7 @@
         <div><p class="project-detail-eyebrow">${escapeHtml(organization)}</p><h1>${escapeHtml(title)}</h1><p>${escapeHtml(summary)}</p>
         ${period ? `<p class="project-detail-period">${escapeHtml(period)}</p>` : ''}
         <div class="project-category-chips">${categories.map(category => `<span>${escapeHtml(category)}</span>`).join('')}</div>
-        <div class="portfolio-actions">${actionLink(project.github_link, 'GitHub')}${actionLink(project.paper_or_demo_link, 'Paper / Demo')}</div></div>
+        <div class="portfolio-actions">${actionLink(project.site_link, lang === 'ko' ? '서비스 바로가기' : 'Live Site')}${actionLink(project.document_link, lang === 'ko' ? '설명서 (PDF)' : 'Docs (PDF)')}${actionLink(project.github_link, 'GitHub')}${actionLink(project.paper_or_demo_link, 'Paper / Demo')}</div></div>
         <img src="${escapeHtml(project.cover_image_url)}" alt="${escapeHtml(title)}">
       </header>
       ${metrics.length ? `<section class="project-scope-metrics" aria-label="${lang === 'ko' ? '프로젝트 범위 요약' : 'Project scope at a glance'}">
@@ -856,6 +869,19 @@
         Number(a.display_order || 0) - Number(b.display_order || 0)
       );
     }
+    const rowLimit = Number(root.dataset.limit || 0);
+    if (rowLimit) sections.forEach(section => { section.rows = section.rows.slice(0, rowLimit); });
+    if (root.dataset.layout === 'cards') {
+      root.innerHTML = `<div class="home-lecture-grid">${sections.flatMap(section => section.rows).map(row => {
+        const title = localized(row, 'title', lang);
+        const image = String(row.image_url || '').split('|')[0].trim();
+        return `<a class="home-lecture-card" href="/lectures/#lectures">
+          ${image ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(String(localized(row, 'image_alt', lang) || title).split('|')[0])}" loading="lazy">` : '<span class="home-lecture-placeholder" aria-hidden="true">🎤</span>'}
+          <strong>${escapeHtml(title)}</strong><span>${escapeHtml(localized(row, 'subtitle', lang))}</span><small>${escapeHtml(localized(row, 'period', lang))}</small>
+        </a>`;
+      }).join('')}</div>`;
+      return;
+    }
     root.innerHTML = sections.map((section, index) => {
       const credentials = section.rows.some(row => row.entry_type === 'credentials');
       const contacts = section.rows.every(row => row.entry_type === 'link');
@@ -918,8 +944,36 @@
     document.body.classList.remove('portfolio-search-open');
   }
 
+  const MOMENTS_ORIGIN = 'https://imsilab.github.io';
+  async function renderMoments(root) {
+    const lang = currentLanguage();
+    const limit = Number(root.dataset.limit || 8);
+    try {
+      const response = await fetch(`${MOMENTS_ORIGIN}/imsi/data/hotboard/gallery.json`, {cache: 'force-cache'});
+      if (!response.ok) throw new Error(`Gallery HTTP ${response.status}`);
+      const events = ((await response.json()).events || [])
+        .slice().sort((a, b) => String(b.date_start || '').localeCompare(String(a.date_start || '')));
+      const picks = [];
+      events.forEach(event => {
+        const photos = (event.photos || []);
+        const photo = photos.find(item => item.is_highlight) || photos[0];
+        if (photo && picks.length < limit) picks.push({event, photo});
+      });
+      root.innerHTML = `<div class="home-moments-grid">${picks.map(({event, photo}) => {
+        const title = lang === 'ko' ? (event.title_ko || event.title_en) : (event.title_en || event.title_ko);
+        const href = `${MOMENTS_ORIGIN}/imsi/images/gallery/#${encodeURIComponent(event.slug || '')}`;
+        return `<a class="home-moment" href="${escapeHtml(href)}" target="_blank" rel="noopener">
+          <img src="${escapeHtml(MOMENTS_ORIGIN + (photo.thumb_path || photo.image_path))}" alt="${escapeHtml(title)}" loading="lazy">
+          <span>${escapeHtml(title)}</span></a>`;
+      }).join('')}</div>`;
+    } catch (error) {
+      root.innerHTML = '';
+    }
+  }
+
   function initialize() {
     bindMediaModal();
+    document.querySelectorAll('[data-portfolio-moments]').forEach(renderMoments);
     document.addEventListener('click', event => {
       const retry = event.target.closest('[data-portfolio-sync-retry]');
       if (!retry) return;
@@ -945,6 +999,7 @@
       document.querySelectorAll('[data-portfolio-project-detail]').forEach(renderProjectDetail);
       document.querySelectorAll('[data-portfolio-credentials]').forEach(renderCredentials);
       document.querySelectorAll('[data-portfolio-cv]').forEach(renderCV);
+      document.querySelectorAll('[data-portfolio-moments]').forEach(renderMoments);
     });
     document.addEventListener('portfolio:dataupdated', event => {
       const sheet = event.detail && event.detail.sheet;
